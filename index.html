@@ -259,18 +259,31 @@ const groups=[...document.querySelectorAll('#skills .tiles article')],filters=do
 
 }
 function playMRC(){
+ if(!window.mrcReady)return;
  const logos=[...document.querySelectorAll('.mrc-painted')];
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){logos.forEach(el=>drawMRC(el,7));return;}
  if(window.mrcRunning)return;
- window.mrcRunning=true;const run=window.mrcRunId=(window.mrcRunId||0)+1;let start=performance.now();
- function step(now){if(window.mrcRunId!==run)return;const t=(now-start)/1000;logos.forEach(el=>drawMRC(el,t));if(t<6.35)requestAnimationFrame(step);else{logos.forEach(el=>drawMRC(el,7));window.mrcRunning=false;}}
+ window.mrcRunning=true;const run=window.mrcRunId=(window.mrcRunId||0)+1;let start;logos.forEach(el=>drawMRC(el,0));
+ function step(now){if(window.mrcRunId!==run)return;if(start===undefined)start=now;const t=(now-start)/1000;logos.forEach(el=>drawMRC(el,t));if(t<6.35)requestAnimationFrame(step);else{logos.forEach(el=>drawMRC(el,7));window.mrcRunning=false;}}
  requestAnimationFrame(step);
 }
 window.mrcRunning=false;
+window.mrcReady=false;
 function initMRC(){
  document.querySelectorAll('.mrc-painted').forEach(el=>drawMRC(el,7));
  const brand=document.querySelector('.mrc-brand');
  if(brand){brand.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')playMRC()});brand.addEventListener('click',playMRC);}
+ // Play once on arrival as soon as both animation assets are loaded.
+ const sprites=[...document.querySelectorAll('.mrc-painted image')];
+ Promise.all(sprites.map(el=>new Promise(resolve=>{
+  const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=el.getAttribute('href');
+  if(img.complete&&img.naturalWidth)resolve(true);
+ }))).then(results=>{
+  if(!results.every(Boolean))return;
+  window.mrcReady=true;
+  const start=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',start);playMRC();}};
+  document.addEventListener('visibilitychange',start);start();
+ });
 }
 
 initMRC();</script><script>
