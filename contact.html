@@ -32,7 +32,7 @@ header .brand:hover{text-decoration:none}
 <label>Subject *<input name="subject" maxlength="80" required></label>
 <label>Message *<textarea name="message" maxlength="4000" required></textarea></label>
 
-<small>Do not include confidential information. Your inquiry is delivered by FormSubmit via email.</small><button type="submit">Send message ↗</button></form></main><footer>Moshiur Rahamman Chowdhury · Professional portfolio</footer>
+<small>Do not include confidential information. Your inquiry is delivered by FormSubmit via email.</small><button type="submit">Send message ↗</button></form></main><footer>Moshiur Rahamman Chowdhury</footer>
 <script>
 const media=matchMedia('(prefers-color-scheme: dark)');let mode='auto';try{mode=localStorage.getItem('portfolioTheme')||'auto'}catch(e){}if(!['auto','light','dark'].includes(mode))mode='auto';
 function applyTheme(m){mode=m;document.documentElement.dataset.theme=m==='auto'?(media.matches?'dark':'light'):m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));try{localStorage.setItem('portfolioTheme',m)}catch(e){}}
